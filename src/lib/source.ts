@@ -9,6 +9,7 @@ const docs = defineDocs({
     schema: pageSchema,
   },
   meta: {
+    files: ["**/meta.json"],
     schema: metaSchema,
   },
 });

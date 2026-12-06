@@ -10,6 +10,7 @@ import { createRelativeLink } from "fumadocs-ui/mdx";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getMDXComponents } from "@/components/mdx";
+import { getFieldForPage, getFieldToc } from "@/lib/fields";
 import { getPageImageUrl, gitConfig } from "@/lib/shared";
 import { source } from "@/lib/source";
 
@@ -18,8 +19,11 @@ export default async function Page(props: PageProps<"/docs/[[...slug]]">) {
   const page = source.getPage(params.slug);
   if (!page) notFound();
 
-  const { body: MDX, toc } = await page.data.load();
+  const { body: MDX, toc: pageToc } = await page.data.load();
   const markdownUrl = `/llms.mdx${page.url}.md`;
+
+  const field = getFieldForPage(page.slugs);
+  const toc = field ? [...pageToc, ...getFieldToc(field)] : pageToc;
 
   return (
     <DocsPage toc={toc} full={page.data.full}>
