@@ -10,6 +10,7 @@ import { createRelativeLink } from "fumadocs-ui/mdx";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getMDXComponents } from "@/components/mdx";
+import { ResourceList } from "@/components/resources/resource-list";
 import { getFieldForPage, getFieldToc } from "@/lib/fields";
 import { getPageImageUrl, gitConfig } from "@/lib/shared";
 import { source } from "@/lib/source";
@@ -45,6 +46,7 @@ export default async function Page(props: PageProps<"/docs/[[...slug]]">) {
             a: createRelativeLink(source, page),
           })}
         />
+        {field && <ResourceList field={field} />}
       </DocsBody>
     </DocsPage>
   );
