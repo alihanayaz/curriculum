@@ -1,7 +1,8 @@
 {
   "name": "curriculum",
-  "version": "0.0.73",
+  "version": "0.1.0",
   "private": true,
+  "packageManager": "pnpm@12.25.1",
   "scripts": {
     "build": "next build",
     "dev": "next dev",
