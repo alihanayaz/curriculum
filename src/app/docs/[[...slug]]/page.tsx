@@ -12,7 +12,7 @@ import { notFound } from "next/navigation";
 import { getMDXComponents } from "@/components/mdx";
 import { ResourceList } from "@/components/resources/resource-list";
 import { getFieldForPage, getFieldToc } from "@/lib/fields";
-import { getPageImageUrl, gitConfig } from "@/lib/shared";
+import { basePath, getPageImageUrl, gitConfig } from "@/lib/shared";
 import { source } from "@/lib/source";
 
 export default async function Page(props: PageProps<"/docs/[[...slug]]">) {
@@ -21,7 +21,7 @@ export default async function Page(props: PageProps<"/docs/[[...slug]]">) {
   if (!page) notFound();
 
   const { body: MDX, toc: pageToc } = await page.data.load();
-  const markdownUrl = `/llms.mdx${page.url}.md`;
+  const markdownUrl = `${basePath}/llms.mdx${page.url}.md`;
 
   const field = getFieldForPage(page.slugs);
   const toc = field ? [...pageToc, ...getFieldToc(field)] : pageToc;
