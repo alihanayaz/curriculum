@@ -6,6 +6,7 @@ import { docsRoute } from "./shared";
 const docs = defineDocs({
   dir: "content/docs",
   docs: {
+    files: ["**/*.mdx"],
     schema: pageSchema,
   },
   meta: {

@@ -90,6 +90,13 @@ export function getFieldForPage(slugs: string[]): FieldNode | undefined {
   return slugs.length > 0 ? loadField(slugs) : undefined;
 }
 
+export function countResources(field: FieldNode): number {
+  return field.subfields.reduce(
+    (count, subfield) => count + countResources(subfield),
+    field.topics.reduce((count, topic) => count + topic.resources.length, 0),
+  );
+}
+
 export function getFieldToc(field: FieldNode): TOCItemType[] {
   return [
     ...(field.subfields.length > 0
