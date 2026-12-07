@@ -1,8 +1,10 @@
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
+import type { StructuredData } from "fumadocs-core/mdx-plugins/remark-structure";
 import type { TOCItemType } from "fumadocs-core/toc";
 import { parse } from "yaml";
 import { z } from "zod";
+import { resourceByline } from "./resources";
 import { fieldSchema, type Topic } from "./schema";
 
 const contentDir = path.join(process.cwd(), "content/docs");
@@ -99,4 +101,24 @@ export function getFieldToc(field: FieldNode): TOCItemType[] {
       depth: 2,
     })),
   ];
+}
+
+export function getFieldStructuredData(field: FieldNode): StructuredData {
+  return {
+    headings: field.topics.map((topic) => ({
+      id: topic.id,
+      content: topic.title,
+    })),
+    contents: field.topics.flatMap((topic) => [
+      ...(topic.description
+        ? [{ heading: topic.id, content: topic.description }]
+        : []),
+      ...topic.resources.map((resource) => ({
+        heading: topic.id,
+        content: [resource.title, resourceByline(resource), resource.note]
+          .filter(Boolean)
+          .join(" · "),
+      })),
+    ]),
+  };
 }
