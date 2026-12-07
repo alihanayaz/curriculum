@@ -137,6 +137,12 @@ function rootReadme(fields: FieldNode[]): string {
     "Each field is a folder in [`content/docs`](content/docs) with an `index.mdx` page and a `resources.yaml` file listing its topics and resources. A field can hold subfields: folders inside it with the same files, nested as deep as needed. The website and these READMEs are both generated from those files.",
   );
   lines.push(...resourceTypesSection());
+  lines.push(
+    "",
+    "## License",
+    "",
+    "The curriculum content (everything under `content/docs` and these READMEs) is licensed under [CC BY 4.0](LICENSE-CONTENT). The source code is licensed under [MIT](LICENSE).",
+  );
   return `${lines.join("\n")}\n`;
 }
 

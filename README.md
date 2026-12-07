@@ -42,3 +42,7 @@ Every resource in a `resources.yaml` file has a `type`, which decides the fields
 | `language` | The two-letter ISO 639-1 code of the language it is in, such as `tr`. Leave it out for English, the default. If it is offered in several languages, give the original one and mention the others in `note`. |
 | `free` | `true` if it can be used for free, free audits included. Leave it out if it is paid or unknown. |
 | `note` | Why it is on the list, in a sentence or two. |
+
+## License
+
+The curriculum content (everything under `content/docs` and these READMEs) is licensed under [CC BY 4.0](LICENSE-CONTENT). The source code is licensed under [MIT](LICENSE).
