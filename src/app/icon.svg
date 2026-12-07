@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <title>Curriculum</title>
+  <rect width="32" height="32" rx="7" fill="#171717"/>
+  <path d="M16 10.5c-2.3-1.6-5.1-2.3-8.5-2.1v13.2c3.4-.2 6.2.5 8.5 2.1 2.3-1.6 5.1-2.3 8.5-2.1V8.4c-3.4-.2-6.2.5-8.5 2.1Z" fill="none" stroke="#fafafa" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M16 10.5v13.2" stroke="#fafafa" stroke-width="2" stroke-linecap="round"/>
+</svg>
