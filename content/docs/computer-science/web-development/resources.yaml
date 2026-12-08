@@ -1,0 +1,10 @@
+topics:
+  - id: how-the-web-works
+    title: How the Web Works
+    resources:
+      - type: course
+        title: Internet Fundamentals
+        by: Jen Kramer
+        via: Frontend Masters
+        url: https://internetfundamentals.com/
+        free: true

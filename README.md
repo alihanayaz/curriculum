@@ -8,7 +8,7 @@ A curated collection of learning resources across many fields.
 
 | Field | Description | Resources |
 | --- | --- | --- |
-| [Computer Science](content/docs/computer-science/README.md) | Programming, systems and theory. | 1 |
+| [Computer Science](content/docs/computer-science/README.md) | Programming, systems and theory. | 2 |
 
 ## How it works
 
