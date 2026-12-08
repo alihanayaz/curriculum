@@ -5,3 +5,13 @@
 Programming, systems and theory.
 
 [← All fields](../../../README.md)
+
+## Contents
+
+- [Introduction](#introduction)
+
+## Introduction
+
+| Resource | Type | Details | Note |
+| --- | --- | --- | --- |
+| [CS50's Introduction to Computer Science](https://cs50.harvard.edu/x/) | Course | David J. Malan · Harvard University · Free |  |
