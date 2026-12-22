@@ -20,6 +20,10 @@ export function fieldMarkdown(
   field: Field,
   link: (subfield: Field) => string,
 ): string {
+  if (field.subfields.length === 0 && field.topics.length === 0) {
+    return "No resources yet.";
+  }
+
   return joinBlocks([
     ...(field.subfields.length > 0
       ? [

@@ -6,6 +6,10 @@ import { docsRoute } from "@/lib/shared";
 import { ResourceCard } from "./resource-card";
 
 export function ResourceList({ field }: { field: Field }) {
+  if (field.subfields.length === 0 && field.topics.length === 0) {
+    return <p className="text-fd-muted-foreground">No resources yet.</p>;
+  }
+
   const subfieldsHeading = getSubfieldsHeading(field);
 
   return (
