@@ -6,10 +6,6 @@ How the web works and how websites are built.
 
 [← Computer Science](../README.md)
 
-## Contents
-
-- [How the Web Works](#how-the-web-works)
-
 ## How the Web Works
 
 | Resource | Type | Details | Note |

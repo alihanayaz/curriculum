@@ -4,6 +4,8 @@
 
 A curated collection of learning resources across many fields.
 
+Browse it at [curr.alihanayaz.com](https://curr.alihanayaz.com).
+
 ## Fields
 
 | Field | Description | Resources |
@@ -12,13 +14,15 @@ A curated collection of learning resources across many fields.
 
 ## How it works
 
-Each field is a folder in [`content/docs`](content/docs) with an `index.mdx` page and a `resources.yaml` file listing its topics and resources. A field can hold subfields: folders inside it with the same files, nested as deep as needed. The website and these READMEs are both generated from those files.
+Each field is a folder in [`content/docs`](content/docs). Its `index.mdx` holds the title and description. Its resources go in a `resources.yaml` beside it, grouped into topics that each have an `id`, a `title` and an optional `description`. A field can hold subfields: folders inside it with the same files, nested as deep as needed.
+
+The website and these READMEs are both generated from those files. After `pnpm install`, run `pnpm dev` to preview the website and `pnpm readme` to update the READMEs.
 
 ## Resource types
 
-Every resource in a `resources.yaml` file has a `type`, which decides the fields it needs.
+Every resource in a `resources.yaml` file has a `type`, which decides the properties it needs.
 
-| Type | Use it for | Required fields |
+| Type | Use it for | Required properties |
 | --- | --- | --- |
 | `article` | An essay, a blog post or a single encyclopedia entry. | `title`, `url` |
 | `book` | A book, in print, as an e-book or as an audiobook. | `title`, `by` |
@@ -31,9 +35,9 @@ Every resource in a `resources.yaml` file has a `type`, which decides the fields
 | `video` | A single video: a lecture, a talk or an explainer. | `title`, `url`, `by` |
 | `website` | A site to explore: a reading list, an interactive tutorial, a blog or an archive. | `title`, `url` |
 
-### Resource fields
+### Resource properties
 
-| Field | Meaning |
+| Property | Meaning |
 | --- | --- |
 | `type` | One of the types above. |
 | `title` | The resource's own title. |

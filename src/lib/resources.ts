@@ -28,7 +28,7 @@ export const resourceTypeDescriptions: Record<ResourceType, string> = {
     "A site to explore: a reading list, an interactive tutorial, a blog or an archive.",
 };
 
-export const resourceFieldDescriptions: Record<keyof Resource, string> = {
+export const resourcePropertyDescriptions: Record<keyof Resource, string> = {
   type: "One of the types above.",
   title: "The resource's own title.",
   url: "Where to find it online.",

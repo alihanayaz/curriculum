@@ -3,12 +3,12 @@ import path from "node:path";
 import { countResources, type FieldNode, getFields } from "../src/lib/fields";
 import {
   resourceDetails,
-  resourceFieldDescriptions,
+  resourcePropertyDescriptions,
   resourceTypeDescriptions,
   resourceTypeLabels,
 } from "../src/lib/resources";
 import { type Resource, resourceSchema } from "../src/lib/schema";
-import { appDescription, appName } from "../src/lib/shared";
+import { appDescription, appName, siteUrl } from "../src/lib/shared";
 
 const root = process.cwd();
 const notice =
@@ -22,16 +22,9 @@ function cell(text: string): string {
   return text.replaceAll("|", "\\|").replace(/\s*\n\s*/g, " ");
 }
 
-function anchor(heading: string): string {
-  return heading
-    .toLowerCase()
-    .replace(/[^\p{L}\p{N}\s_-]/gu, "")
-    .replace(/\s/g, "-");
-}
-
-function fieldTable(fields: FieldNode[], from: string, label: string) {
+function fieldTable(fields: FieldNode[], from: string) {
   return [
-    `| ${label} | Description | Resources |`,
+    "| Field | Description | Resources |",
     "| --- | --- | --- |",
     ...fields.map(
       (field) =>
@@ -64,13 +57,7 @@ function fieldReadme(field: FieldNode, parent?: FieldNode): string {
   lines.push(back);
   if (field.subfields.length > 0) {
     lines.push("", "## Subfields", "");
-    lines.push(...fieldTable(field.subfields, dir, "Subfield"));
-  }
-  if (field.topics.length > 0) {
-    lines.push("", "## Contents", "");
-    for (const topic of field.topics) {
-      lines.push(`- [${topic.title}](#${anchor(topic.title)})`);
-    }
+    lines.push(...fieldTable(field.subfields, dir));
   }
   for (const topic of field.topics) {
     lines.push("", `## ${topic.title}`, "");
@@ -90,9 +77,9 @@ function resourceTypesSection(): string[] {
     "",
     "## Resource types",
     "",
-    "Every resource in a `resources.yaml` file has a `type`, which decides the fields it needs.",
+    "Every resource in a `resources.yaml` file has a `type`, which decides the properties it needs.",
     "",
-    "| Type | Use it for | Required fields |",
+    "| Type | Use it for | Required properties |",
     "| --- | --- | --- |",
     ...resourceSchema.options.map((option) => {
       const type = option.shape.type.value;
@@ -104,11 +91,11 @@ function resourceTypesSection(): string[] {
       return `| ${code(type)} | ${cell(resourceTypeDescriptions[type])} | ${required.join(", ")} |`;
     }),
     "",
-    "### Resource fields",
+    "### Resource properties",
     "",
-    "| Field | Meaning |",
+    "| Property | Meaning |",
     "| --- | --- |",
-    ...Object.entries(resourceFieldDescriptions).map(
+    ...Object.entries(resourcePropertyDescriptions).map(
       ([name, description]) => `| ${code(name)} | ${cell(description)} |`,
     ),
   ];
@@ -122,19 +109,23 @@ function rootReadme(fields: FieldNode[]): string {
     "",
     appDescription,
     "",
+    `Browse it at [${new URL(siteUrl).host}](${siteUrl}).`,
+    "",
     "## Fields",
     "",
   ];
   if (fields.length === 0) {
     lines.push("No fields yet.");
   } else {
-    lines.push(...fieldTable(fields, ".", "Field"));
+    lines.push(...fieldTable(fields, "."));
   }
   lines.push(
     "",
     "## How it works",
     "",
-    "Each field is a folder in [`content/docs`](content/docs) with an `index.mdx` page and a `resources.yaml` file listing its topics and resources. A field can hold subfields: folders inside it with the same files, nested as deep as needed. The website and these READMEs are both generated from those files.",
+    "Each field is a folder in [`content/docs`](content/docs). Its `index.mdx` holds the title and description. Its resources go in a `resources.yaml` beside it, grouped into topics that each have an `id`, a `title` and an optional `description`. A field can hold subfields: folders inside it with the same files, nested as deep as needed.",
+    "",
+    "The website and these READMEs are both generated from those files. After `pnpm install`, run `pnpm dev` to preview the website and `pnpm readme` to update the READMEs.",
   );
   lines.push(...resourceTypesSection());
   lines.push(

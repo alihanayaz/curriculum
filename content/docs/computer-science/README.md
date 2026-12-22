@@ -8,13 +8,9 @@ Programming, systems and theory.
 
 ## Subfields
 
-| Subfield | Description | Resources |
+| Field | Description | Resources |
 | --- | --- | --- |
 | [Web Development](web-development/README.md) | How the web works and how websites are built. | 1 |
-
-## Contents
-
-- [Introduction](#introduction)
 
 ## Introduction
 

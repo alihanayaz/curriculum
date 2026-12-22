@@ -11,7 +11,7 @@ const inter = Inter({
 export const metadata: Metadata = {
   title: { default: appName, template: `%s | ${appName}` },
   description: appDescription,
-  metadataBase: siteUrl ? new URL(siteUrl) : undefined,
+  metadataBase: new URL(siteUrl),
 };
 
 export default function Layout({ children }: LayoutProps<"/">) {
