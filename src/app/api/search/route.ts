@@ -1,5 +1,5 @@
 import { createFromSource } from "fumadocs-core/search/server";
-import { getFieldForPage, getFieldStructuredData } from "@/lib/fields";
+import { getField, getFieldStructuredData } from "@/lib/fields";
 import { source } from "@/lib/source";
 
 export const revalidate = false;
@@ -9,7 +9,7 @@ export const { staticGET: GET } = createFromSource(source, {
   language: "english",
   async buildIndex(page) {
     const structuredData = await page.data.structuredData();
-    const field = getFieldForPage(page.slugs);
+    const field = getField(page.slugs);
     const fieldData = field && getFieldStructuredData(field);
 
     return {

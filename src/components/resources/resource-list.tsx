@@ -1,17 +1,19 @@
 import { Card, Cards } from "fumadocs-ui/components/card";
 import { Heading } from "fumadocs-ui/components/heading";
-import { type Field, subfieldsId } from "@/lib/fields";
+import { type Field, getSubfieldsHeading } from "@/lib/fields";
 import { resourceByline } from "@/lib/resources";
 import { docsRoute } from "@/lib/shared";
 import { ResourceCard } from "./resource-card";
 
 export function ResourceList({ field }: { field: Field }) {
+  const subfieldsHeading = getSubfieldsHeading(field);
+
   return (
     <>
       {field.subfields.length > 0 && (
         <section>
-          <Heading as="h2" id={subfieldsId}>
-            Subfields
+          <Heading as="h2" id={subfieldsHeading.id}>
+            {subfieldsHeading.title}
           </Heading>
           <Cards>
             {field.subfields.map((subfield) => (

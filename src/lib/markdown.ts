@@ -1,4 +1,4 @@
-import type { Field } from "./fields";
+import { type Field, getSubfieldsHeading } from "./fields";
 import { resourceDetails, resourceTypeLabels } from "./resources";
 import type { Resource } from "./schema";
 
@@ -22,7 +22,10 @@ export function fieldMarkdown(
 ): string {
   return joinBlocks([
     ...(field.subfields.length > 0
-      ? ["## Subfields", fieldTable(field.subfields, link)]
+      ? [
+          `## ${getSubfieldsHeading(field).title}`,
+          fieldTable(field.subfields, link),
+        ]
       : []),
     ...field.topics.flatMap((topic) => [
       `## ${topic.title}`,

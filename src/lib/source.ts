@@ -1,7 +1,7 @@
 import { llms, loader } from "fumadocs-core/source";
 import { pageSchema } from "fumadocs-core/source/schema";
 import { defineCollections } from "fumadocs-mdx/macro";
-import { getFieldForPage, getFields } from "./fields";
+import { getField, getFields } from "./fields";
 import { fieldMarkdown, joinBlocks } from "./markdown";
 import { appDescription, appName, docsRoute } from "./shared";
 
@@ -32,7 +32,7 @@ export const source = loader({ files }, { baseUrl: docsRoute });
 
 export const docsLlms = llms(source, {
   renderPage: async (page) => {
-    const field = getFieldForPage(page.slugs);
+    const field = getField(page.slugs);
     return joinBlocks([
       `# ${page.data.title} (${page.url})`,
       page.data.description,

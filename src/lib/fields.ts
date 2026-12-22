@@ -16,18 +16,12 @@ export type Field = {
   subfields: Field[];
 };
 
-export const subfieldsId = "subfields";
-
 export function getFields(): Field[] {
-  return loadField("")?.subfields ?? [];
+  return getField([])?.subfields ?? [];
 }
 
-export function getFieldForPage(slugs: string[]): Field | undefined {
-  return slugs.length > 0 ? loadField(slugs.join("/")) : undefined;
-}
-
-function loadField(id: string): Field | undefined {
-  const dir = path.join("content/docs", id);
+export function getField(slugs: string[]): Field | undefined {
+  const dir = path.join("content/docs", ...slugs);
   const page = path.join(dir, "index.mdx");
   const resources = path.join(dir, "resources.yaml");
 
@@ -39,14 +33,14 @@ function loadField(id: string): Field | undefined {
   }
 
   return {
-    id,
+    id: slugs.join("/"),
     ...readFile(page, (text) => frontmatter(text).data, frontmatterSchema),
     topics: existsSync(resources)
       ? readFile(resources, parse, resourcesFileSchema).topics
       : [],
     subfields: readdirSync(dir, { withFileTypes: true })
       .filter((entry) => entry.isDirectory())
-      .map((entry) => loadField(path.posix.join(id, entry.name)))
+      .map((entry) => getField([...slugs, entry.name]))
       .filter((field) => field !== undefined)
       .sort((a, b) => a.id.localeCompare(b.id)),
   };
@@ -65,17 +59,18 @@ function readFile<T>(
   }
 }
 
+export function getSubfieldsHeading(field: Field) {
+  return field.id === ""
+    ? { id: "fields", title: "Fields" }
+    : { id: "subfields", title: "Subfields" };
+}
+
 export function getFieldToc(field: Field): TOCItemType[] {
-  return [
-    ...(field.subfields.length > 0
-      ? [{ title: "Subfields", url: `#${subfieldsId}`, depth: 2 }]
-      : []),
-    ...field.topics.map((topic) => ({
-      title: topic.title,
-      url: `#${topic.id}`,
-      depth: 2,
-    })),
+  const headings = [
+    ...(field.subfields.length > 0 ? [getSubfieldsHeading(field)] : []),
+    ...field.topics,
   ];
+  return headings.map(({ id, title }) => ({ title, url: `#${id}`, depth: 2 }));
 }
 
 export function getFieldStructuredData(field: Field): StructuredData {

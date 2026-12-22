@@ -10,7 +10,7 @@ import defaultMdxComponents, { createRelativeLink } from "fumadocs-ui/mdx";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ResourceList } from "@/components/resources/resource-list";
-import { getFieldForPage, getFieldToc } from "@/lib/fields";
+import { getField, getFieldToc } from "@/lib/fields";
 import { basePath, repoUrl } from "@/lib/shared";
 import { source } from "@/lib/source";
 
@@ -22,7 +22,7 @@ export default async function Page(props: PageProps<"/docs/[[...slug]]">) {
   const { body: MDX, toc: pageToc } = await page.data.load();
   const markdownUrl = `${basePath}/llms.mdx${page.url}.md`;
 
-  const field = getFieldForPage(page.slugs);
+  const field = getField(page.slugs);
   const toc = field ? [...pageToc, ...getFieldToc(field)] : pageToc;
 
   return (
