@@ -1,10 +1,10 @@
 import { Card, Cards } from "fumadocs-ui/components/card";
 import { Heading } from "fumadocs-ui/components/heading";
-import { type FieldNode, subfieldsId } from "@/lib/fields";
+import { type Field, subfieldsId } from "@/lib/fields";
 import { docsRoute } from "@/lib/shared";
 import { ResourceCard } from "./resource-card";
 
-export function ResourceList({ field }: { field: FieldNode }) {
+export function ResourceList({ field }: { field: Field }) {
   return (
     <>
       {field.subfields.length > 0 && (

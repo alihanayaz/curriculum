@@ -1,103 +1,78 @@
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
+import { frontmatter } from "fumadocs-core/content/md/frontmatter";
 import type { StructuredData } from "fumadocs-core/mdx-plugins/remark-structure";
 import type { TOCItemType } from "fumadocs-core/toc";
 import { parse } from "yaml";
 import { z } from "zod";
 import { resourceByline } from "./resources";
-import { fieldSchema, type Topic } from "./schema";
+import { frontmatterSchema, resourcesFileSchema, type Topic } from "./schema";
 
-const contentDir = path.join(process.cwd(), "content/docs");
+export type Field = {
+  id: string;
+  title: string;
+  description: string;
+  topics: Topic[];
+  subfields: Field[];
+};
 
 export const subfieldsId = "subfields";
 
-export type FieldNode = {
-  id: string;
-  slugs: string[];
-  title: string;
-  description?: string;
-  topics: Topic[];
-  subfields: FieldNode[];
-};
-
-const frontmatterSchema = z.object({
-  title: z.string().min(1),
-  description: z.string().min(1).optional(),
-});
-
-function fail(file: string, issues: string[]): never {
-  const relative = path.relative(process.cwd(), file);
-  throw new Error(
-    `Invalid ${relative}:\n${issues.map((i) => `  - ${i}`).join("\n")}`,
-  );
+export function getFields(): Field[] {
+  return loadField("")?.subfields ?? [];
 }
 
-function readFrontmatter(file: string) {
-  const match = readFileSync(file, "utf8").match(/^---\r?\n([\s\S]*?)\r?\n---/);
-  const result = frontmatterSchema.safeParse(match ? parse(match[1]) : {});
-  if (!result.success) fail(file, ["frontmatter needs a title"]);
-  return result.data;
+export function getFieldForPage(slugs: string[]): Field | undefined {
+  return slugs.length > 0 ? loadField(slugs.join("/")) : undefined;
 }
 
-function readTopics(file: string): Topic[] {
-  if (!existsSync(file)) return [];
-  const result = fieldSchema.safeParse(parse(readFileSync(file, "utf8")));
-  if (!result.success) {
-    fail(
-      file,
-      result.error.issues.map(
-        (issue) => `${issue.path.join(".")}: ${issue.message}`,
-      ),
-    );
-  }
-  return result.data.topics;
-}
-
-function loadField(slugs: string[]): FieldNode | undefined {
-  const dir = path.join(contentDir, ...slugs);
+function loadField(id: string): Field | undefined {
+  const dir = path.join("content/docs", id);
   const page = path.join(dir, "index.mdx");
   const resources = path.join(dir, "resources.yaml");
+
   if (!existsSync(page)) {
-    if (existsSync(resources))
-      fail(resources, ["needs an index.mdx beside it"]);
+    if (existsSync(resources)) {
+      throw new Error(`${resources} needs an index.mdx beside it`);
+    }
     return undefined;
   }
 
-  const topics = readTopics(resources);
-  const subfields = readdirSync(dir, { withFileTypes: true })
-    .filter((entry) => entry.isDirectory())
-    .map((entry) => loadField([...slugs, entry.name]))
-    .filter((field) => field !== undefined)
-    .sort((a, b) => a.id.localeCompare(b.id));
-  if (subfields.length > 0 && topics.some((t) => t.id === subfieldsId)) {
-    fail(resources, [`topic id "${subfieldsId}" is used by the subfield list`]);
-  }
-
   return {
-    id: slugs.join("/"),
-    slugs,
-    ...readFrontmatter(page),
-    topics,
-    subfields,
+    id,
+    ...readFile(page, (text) => frontmatter(text).data, frontmatterSchema),
+    topics: existsSync(resources)
+      ? readFile(resources, parse, resourcesFileSchema).topics
+      : [],
+    subfields: readdirSync(dir, { withFileTypes: true })
+      .filter((entry) => entry.isDirectory())
+      .map((entry) => loadField(path.posix.join(id, entry.name)))
+      .filter((field) => field !== undefined)
+      .sort((a, b) => a.id.localeCompare(b.id)),
   };
 }
 
-export function getFields(): FieldNode[] {
-  return loadField([])?.subfields ?? [];
+function readFile<T>(
+  file: string,
+  parseText: (text: string) => unknown,
+  schema: z.ZodType<T>,
+): T {
+  try {
+    return schema.parse(parseText(readFileSync(file, "utf8")));
+  } catch (error) {
+    const reason = error instanceof z.ZodError ? z.prettifyError(error) : error;
+    throw new Error(`Invalid ${file}:\n${reason}`);
+  }
 }
 
-export function getFieldForPage(slugs: string[]): FieldNode | undefined {
-  return slugs.length > 0 ? loadField(slugs) : undefined;
-}
-
-export function countResources(field: FieldNode): number {
+export function countResources(field: Field): number {
   return field.subfields.reduce(
     (count, subfield) => count + countResources(subfield),
-    field.topics.reduce((count, topic) => count + topic.resources.length, 0),
+    field.topics.flatMap((topic) => topic.resources).length,
   );
 }
 
-export function getFieldToc(field: FieldNode): TOCItemType[] {
+export function getFieldToc(field: Field): TOCItemType[] {
   return [
     ...(field.subfields.length > 0
       ? [{ title: "Subfields", url: `#${subfieldsId}`, depth: 2 }]
@@ -110,7 +85,7 @@ export function getFieldToc(field: FieldNode): TOCItemType[] {
   ];
 }
 
-export function getFieldStructuredData(field: FieldNode): StructuredData {
+export function getFieldStructuredData(field: Field): StructuredData {
   return {
     headings: field.topics.map((topic) => ({
       id: topic.id,
