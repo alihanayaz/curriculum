@@ -11,7 +11,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ResourceList } from "@/components/resources/resource-list";
 import { getFieldForPage, getFieldToc } from "@/lib/fields";
-import { basePath, gitConfig } from "@/lib/shared";
+import { basePath, repoUrl } from "@/lib/shared";
 import { source } from "@/lib/source";
 
 export default async function Page(props: PageProps<"/docs/[[...slug]]">) {
@@ -35,7 +35,7 @@ export default async function Page(props: PageProps<"/docs/[[...slug]]">) {
         <MarkdownCopyButton markdownUrl={markdownUrl} />
         <ViewOptionsPopover
           markdownUrl={markdownUrl}
-          githubUrl={`https://github.com/${gitConfig.user}/${gitConfig.repo}/blob/${gitConfig.branch}/content/docs/${encodeURI(page.path)}`}
+          githubUrl={`${repoUrl}/tree/master/content/docs/${page.slugs.join("/")}`}
         />
       </div>
       <DocsBody>

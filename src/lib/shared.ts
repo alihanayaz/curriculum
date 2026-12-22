@@ -4,11 +4,7 @@ export const appDescription =
 
 export const siteUrl =
   process.env.NEXT_PUBLIC_SITE_URL || "https://curr.alihanayaz.com";
+export const repoUrl = "https://github.com/alihanayaz/curriculum";
+
 export const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 export const docsRoute = "/docs";
-
-export const gitConfig = {
-  user: "alihanayaz",
-  repo: "curriculum",
-  branch: "master",
-};
