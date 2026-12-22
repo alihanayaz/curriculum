@@ -6,13 +6,12 @@ import {
   MarkdownCopyButton,
   ViewOptionsPopover,
 } from "fumadocs-ui/layouts/docs/page";
-import { createRelativeLink } from "fumadocs-ui/mdx";
+import defaultMdxComponents, { createRelativeLink } from "fumadocs-ui/mdx";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { getMDXComponents } from "@/components/mdx";
 import { ResourceList } from "@/components/resources/resource-list";
 import { getFieldForPage, getFieldToc } from "@/lib/fields";
-import { basePath, getPageImageUrl, gitConfig } from "@/lib/shared";
+import { basePath, gitConfig } from "@/lib/shared";
 import { source } from "@/lib/source";
 
 export default async function Page(props: PageProps<"/docs/[[...slug]]">) {
@@ -41,10 +40,11 @@ export default async function Page(props: PageProps<"/docs/[[...slug]]">) {
       </div>
       <DocsBody>
         <MDX
-          components={getMDXComponents({
+          components={{
+            ...defaultMdxComponents,
             // this allows you to link to other pages with relative file paths
             a: createRelativeLink(source, page),
-          })}
+          }}
         />
         {field && <ResourceList field={field} />}
       </DocsBody>
@@ -67,7 +67,7 @@ export async function generateMetadata(
     title: page.data.title,
     description: page.data.description,
     openGraph: {
-      images: getPageImageUrl(page).url,
+      images: `/og${page.url}/image.png`,
     },
   };
 }
