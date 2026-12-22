@@ -4,7 +4,7 @@ topics:
     resources:
       - type: course
         title: CS50's Introduction to Computer Science
+        url: https://cs50.harvard.edu/x/
         by: David J. Malan
         via: Harvard University
-        url: https://cs50.harvard.edu/x/
         free: true

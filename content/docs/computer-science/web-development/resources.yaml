@@ -4,7 +4,7 @@ topics:
     resources:
       - type: course
         title: Internet Fundamentals
+        url: https://internetfundamentals.com/
         by: Jen Kramer
         via: Frontend Masters
-        url: https://internetfundamentals.com/
         free: true
