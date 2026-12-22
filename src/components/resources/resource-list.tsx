@@ -1,6 +1,7 @@
 import { Card, Cards } from "fumadocs-ui/components/card";
 import { Heading } from "fumadocs-ui/components/heading";
 import { type Field, subfieldsId } from "@/lib/fields";
+import { resourceByline } from "@/lib/resources";
 import { docsRoute } from "@/lib/shared";
 import { ResourceCard } from "./resource-card";
 
@@ -33,7 +34,7 @@ export function ResourceList({ field }: { field: Field }) {
           <div className="not-prose flex flex-col gap-3">
             {topic.resources.map((resource) => (
               <ResourceCard
-                key={`${resource.type}:${resource.title}`}
+                key={`${resource.title} · ${resourceByline(resource)}`}
                 resource={resource}
               />
             ))}
