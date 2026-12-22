@@ -65,13 +65,6 @@ function readFile<T>(
   }
 }
 
-export function countResources(field: Field): number {
-  return field.subfields.reduce(
-    (count, subfield) => count + countResources(subfield),
-    field.topics.flatMap((topic) => topic.resources).length,
-  );
-}
-
 export function getFieldToc(field: Field): TOCItemType[] {
   return [
     ...(field.subfields.length > 0
